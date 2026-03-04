@@ -1,0 +1,40 @@
+# Voice WhatsApp Assistant - Walkthrough
+
+## Overview
+
+The Voice WhatsApp Assistant is an Android prototype designed to allow users to respond to WhatsApp messages completely hands-free using voice commands.
+
+## Features Implemented
+
+1. **Clean Minimal UI**
+   - The application provides a simple [MainActivity](file:///c:/Users/harry/Desktop/Experiments/VoiceWhatsAppAssistant/app/src/main/java/com/example/voicewhatsappassistant/MainActivity.kt#19-115) interface with Start and Stop buttons to activate the service, and an active status indicator.
+2. **Background Listening Service**
+   - Implemented a `Foreground Service` ([VoiceListeningService.kt](file:///c:/Users/harry/Desktop/Experiments/VoiceWhatsAppAssistant/app/src/main/java/com/example/voicewhatsappassistant/VoiceListeningService.kt)) that runs persistently, displaying a notification to the user.
+   - Leverages [SpeechRecognizer](file:///c:/Users/harry/Desktop/Experiments/VoiceWhatsAppAssistant/app/src/main/java/com/example/voicewhatsappassistant/VoiceListeningService.kt#47-98) to continuously convert audio into text. It parses output for trigger commands like "start listening", "stop listening", and "send <message>".
+3. **WhatsApp UI Interaction**
+   - Developed an [AccessibilityService](file:///c:/Users/harry/Desktop/Experiments/VoiceWhatsAppAssistant/app/src/main/java/com/example/voicewhatsappassistant/MainActivity.kt#92-114) ([WhatsAppAccessibilityService.kt](file:///c:/Users/harry/Desktop/Experiments/VoiceWhatsAppAssistant/app/src/main/java/com/example/voicewhatsappassistant/WhatsAppAccessibilityService.kt)) that monitors the active standard window for the WhatsApp package.
+   - When the foreground service recognizes a "send [message]" intent, it broadcasts it.
+   - The Accessibility Service then locates the standard Android UI element `com.whatsapp:id/entry`, populates it using `ACTION_SET_TEXT`, and then triggers a click event on `com.whatsapp:id/send`.
+4. **Permissions Configuration**
+   - Configured [AndroidManifest.xml](file:///c:/Users/harry/Desktop/Experiments/VoiceWhatsAppAssistant/app/src/main/AndroidManifest.xml) with requirements for Microphone, Foreground Service, and Accessibility.
+   - User is guided by the app to jump to Android settings to enable Accessibility privileges if not enabled.
+
+## Codebase Summary
+
+- [MainActivity.kt](file:///c:/Users/harry/Desktop/Experiments/VoiceWhatsAppAssistant/app/src/main/java/com/example/voicewhatsappassistant/MainActivity.kt): Handles the User Interface, requesting permissions, and redirecting users to the Accessibility Service.
+- [VoiceListeningService.kt](file:///c:/Users/harry/Desktop/Experiments/VoiceWhatsAppAssistant/app/src/main/java/com/example/voicewhatsappassistant/VoiceListeningService.kt): Continuous audio listening using [SpeechRecognizer](file:///c:/Users/harry/Desktop/Experiments/VoiceWhatsAppAssistant/app/src/main/java/com/example/voicewhatsappassistant/VoiceListeningService.kt#47-98). Passes broadcast intent messages.
+- [WhatsAppAccessibilityService.kt](file:///c:/Users/harry/Desktop/Experiments/VoiceWhatsAppAssistant/app/src/main/java/com/example/voicewhatsappassistant/WhatsAppAccessibilityService.kt): Interacts with the WhatsApp Android UI dynamically.
+- [accessibility_service_config.xml](file:///c:/Users/harry/Desktop/Experiments/VoiceWhatsAppAssistant/app/src/main/res/xml/accessibility_service_config.xml): Restricts the scope of the Accessibility service to `com.whatsapp` for resource efficiency.
+
+## Verification & Testing
+
+Since this application utilizes the Android standard library elements [SpeechRecognizer](file:///c:/Users/harry/Desktop/Experiments/VoiceWhatsAppAssistant/app/src/main/java/com/example/voicewhatsappassistant/VoiceListeningService.kt#47-98) and [AccessibilityService](file:///c:/Users/harry/Desktop/Experiments/VoiceWhatsAppAssistant/app/src/main/java/com/example/voicewhatsappassistant/MainActivity.kt#92-114), automatic testing via standard desktop terminals is limited.
+
+**Manual Verification Steps to use the Prototype:**
+1. Import the generated project at `c:\Users\harry\Desktop\Experiments\VoiceWhatsAppAssistant` into Android Studio.
+2. Build the project onto an Android Physical Device or Emulator (API 33+ works best).
+3. Upon opening the application, accept the Audio permissions.
+4. When you click **"Start Service"**, if Accessibility is disabled, it will take you to Android settings. Grant the "Voice WhatsApp Assistant" accessibility privileges.
+5. Open the official WhatsApp application, and navigate into a chat thread.
+6. Speak: *"send hello this is a voice test"*.
+7. You should observe the application automatically typing the message in the input box and pressing send.

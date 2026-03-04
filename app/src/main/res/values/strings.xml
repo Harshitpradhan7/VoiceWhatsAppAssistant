@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Voice WhatsApp Assistant</string>
+    <string name="accessibility_service_label">Voice WhatsApp Assistant</string>
+    <string name="accessibility_service_description">Allows the voice assistant to type and send messages on WhatsApp hands-free.</string>
+</resources>
