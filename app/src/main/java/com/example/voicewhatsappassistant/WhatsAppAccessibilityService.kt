@@ -36,7 +36,7 @@ class WhatsAppAccessibilityService : AccessibilityService() {
         super.onServiceConnected()
         val filter = IntentFilter("com.example.SEND_WHATSAPP_MESSAGE")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(commandReceiver, filter, RECEIVER_EXPORTED)
+            registerReceiver(commandReceiver, filter, Context.RECEIVER_EXPORTED)
         } else {
             registerReceiver(commandReceiver, filter)
         }

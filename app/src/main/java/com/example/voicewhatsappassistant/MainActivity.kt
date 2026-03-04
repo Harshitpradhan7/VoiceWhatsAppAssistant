@@ -53,7 +53,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(statusReceiver, IntentFilter("com.example.UPDATE_STATUS"), RECEIVER_EXPORTED)
+            registerReceiver(statusReceiver, IntentFilter("com.example.UPDATE_STATUS"), Context.RECEIVER_EXPORTED)
         } else {
             registerReceiver(statusReceiver, IntentFilter("com.example.UPDATE_STATUS"))
         }
